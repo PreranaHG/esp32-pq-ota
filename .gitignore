@@ -79,3 +79,21 @@ Desktop.ini
 *.sln.docstates # Visual Studio
 
 
+# split inline comments from patterns
+*.exe
+flasher_args.json
+*.workspace
+*.suo
+*.sln.docstates
+
+# per-suite build directories
+build_*/
+
+# secrets
+*.pem
+*.key
+*_sk.*
+secrets.h
+
+# keep raw measurement logs (must come after *.log)
+!results/**/*.log
