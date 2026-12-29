@@ -14,10 +14,10 @@
  *
  * NOTE: needs ~16KB main task stack (menuconfig -> Main task stack size).
  */
-void pqc_keys_init(void);
+int pqc_keys_init(void);
 
-const uint8_t *pqc_get_kem_sk(void);   // device ML-KEM-512 secret key
-const uint8_t *pqc_get_kem_pk(void);   // device ML-KEM-512 public key
-const uint8_t *pqc_get_dsa_pk(void);   // vendor ML-DSA-44 public key
+const uint8_t *pqc_get_kem_sk(void); // device ML-KEM-512 secret key
+const uint8_t *pqc_get_kem_pk(void); // device ML-KEM-512 public key
+const uint8_t *pqc_get_dsa_pk(void); // vendor ML-DSA-44 public key
 
 #endif // PQC_KEYS_H

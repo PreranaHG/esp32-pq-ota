@@ -1,0 +1,30 @@
+menu "PQ OTA Project"
+
+    choice OTA_SUITE
+        prompt "Crypto suite"
+        default OTA_SUITE_PQ
+        help
+            Selects which key-exchange and signature suite the OTA task uses.
+
+        config OTA_SUITE_PQ
+            bool "ML-KEM-512 + ML-DSA-44"
+
+        config OTA_SUITE_CLASSICAL
+            bool "ECDH P-256 + ECDSA P-256"
+    endchoice
+
+    config RUN_DEMO_AT_BOOT
+        bool "Run the aes_gcm text demo at boot"
+        default n
+        help
+            Leave off for measurement builds. The demo runs full KEM and
+            signature operations on the device, which skews heap and timing.
+
+    config CLS_PROVISION_KEYS
+        bool "ONE-TIME: generate the classical P-256 device key if absent"
+        default n
+        help
+            Only for provisioning. Generates and stores a keypair in NVS
+            namespace cls_keys when BOTH keys are missing. Never overwrites
+            an existing or partial keypair. Leave off for measurement builds.
+endmenu

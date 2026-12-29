@@ -97,3 +97,17 @@ secrets.h
 
 # keep raw measurement logs (must come after *.log)
 !results/**/*.log
+
+secrets.h
+*.pem
+*.key
+*_sk.*
+build_*/
+!results/**/*.log
+
+backend/vendor_classical_sk.bin
+sdkconfig*.old
+
+*.bin
+*.bak
+main/secrets.h
